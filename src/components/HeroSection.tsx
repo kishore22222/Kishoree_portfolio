@@ -18,6 +18,7 @@ const HeroSection = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [muted, setMuted] = useState(true);
   const [showSoundHint, setShowSoundHint] = useState(true);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const t = setTimeout(() => setShowSoundHint(false), 5000);
@@ -82,6 +83,8 @@ const HeroSection = () => {
     setShowSoundHint(false);
   };
 
+  const closeMenu = () => setMenuOpen(false);
+
   return (
     <section ref={sectionRef} className="relative h-screen w-full overflow-hidden bg-black">
       <video
@@ -100,36 +103,60 @@ const HeroSection = () => {
       <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/70" />
 
       <div className="relative z-10 flex h-full flex-col">
+        {/* ── NAVBAR ── */}
         <FadeIn delay={0} y={-20} className="relative">
           <div className="flex items-center justify-between px-6 md:px-10 pt-6 md:pt-8">
-            <ul className="flex items-center gap-5 sm:gap-8 md:gap-12">
+
+            {/* Desktop nav */}
+            <ul className="hidden md:flex items-center gap-8 md:gap-12">
               {NAV_LINKS.map((link) => (
                 <li key={link.label}>
                   <a
                     href={link.href}
-                    className="text-xs sm:text-sm font-medium uppercase tracking-[0.2em] text-white/80 transition hover:text-white"
+                    className="text-sm font-medium uppercase tracking-[0.2em] text-white/80 transition hover:text-white"
                   >
                     {link.label}
                   </a>
                 </li>
               ))}
 
-              {/* LeetCode animated badge */}
+              {/* LeetCode badge — desktop only */}
               <li>
                 <a
                   href="https://leetcode.com/u/selvakishore_2005/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="leetcode-badge relative inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] transition-all duration-300"
+                  className="leetcode-badge relative inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] transition-all duration-300"
                 >
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" className="shrink-0">
-                    <path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H19.8a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z"/>
+                    <path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H19.8a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z" />
                   </svg>
                   LeetCode
                 </a>
               </li>
             </ul>
 
+            {/* Mobile left: hamburger */}
+            <button
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              className="md:hidden flex flex-col justify-center gap-[5px] h-10 w-10 items-center rounded-full border border-white/20 bg-white/10 backdrop-blur-md transition hover:bg-white/20"
+            >
+              <span
+                className="block h-px w-5 bg-white transition-all duration-300"
+                style={menuOpen ? { transform: 'translateY(6px) rotate(45deg)' } : {}}
+              />
+              <span
+                className="block h-px w-5 bg-white transition-all duration-300"
+                style={menuOpen ? { opacity: 0 } : {}}
+              />
+              <span
+                className="block h-px w-5 bg-white transition-all duration-300"
+                style={menuOpen ? { transform: 'translateY(-6px) rotate(-45deg)' } : {}}
+              />
+            </button>
+
+            {/* Right: Email me (always visible) */}
             <a
               href="#contact"
               className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-4 py-2 sm:px-5 sm:py-2.5 text-[10px] sm:text-xs font-medium uppercase tracking-[0.2em] text-white backdrop-blur-md transition hover:bg-white/20 hover:scale-[1.03]"
@@ -137,8 +164,46 @@ const HeroSection = () => {
               Email me
             </a>
           </div>
+
+          {/* Mobile dropdown menu */}
+          {menuOpen && (
+            <div className="md:hidden absolute top-full left-0 right-0 mx-6 mt-2 rounded-2xl border border-white/15 bg-black/80 backdrop-blur-xl z-50 overflow-hidden">
+              <ul className="flex flex-col divide-y divide-white/10">
+                {NAV_LINKS.map((link) => (
+                  <li key={link.label}>
+                    <a
+                      href={link.href}
+                      onClick={closeMenu}
+                      className="block px-6 py-4 text-xs font-medium uppercase tracking-[0.25em] text-white/80 transition hover:text-white hover:bg-white/5"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+
+                {/* LeetCode in mobile menu */}
+                <li>
+                  <a
+                    href="https://leetcode.com/u/selvakishore_2005/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={closeMenu}
+                    className="flex items-center gap-3 px-6 py-4 transition hover:bg-white/5"
+                  >
+                    <span className="leetcode-badge inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.2em]">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" className="shrink-0">
+                        <path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H19.8a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z" />
+                      </svg>
+                      LeetCode
+                    </span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          )}
         </FadeIn>
 
+        {/* ── HERO CONTENT (unchanged) ── */}
         <div className="flex flex-1 items-center">
           <div className="w-full max-w-7xl px-6 md:px-10">
             <FadeIn delay={0.3} y={20}>
@@ -164,6 +229,7 @@ const HeroSection = () => {
           </div>
         </div>
 
+        {/* ── FOOTER ROW (unchanged) ── */}
         <div className="flex items-end justify-between px-6 md:px-10 pb-7 sm:pb-10 md:pb-12">
           <FadeIn delay={1.1} y={20}>
             <a href="#about" aria-label="Scroll to next section" className="group flex flex-col items-center gap-3">
