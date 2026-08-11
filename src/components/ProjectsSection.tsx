@@ -23,6 +23,16 @@ const PROJECTS: ProjectData[] = [
     col1Image2: '/shifra2.png',
     col2Image: '/shifra3.png',
   },
+  {
+    number: '02',
+    category: 'Full Stack · GenAI',
+    name: 'Virtual UI',
+    liveUrl: 'https://ai-powered-virtual-ui-library-front.onrender.com',
+    col1Image1: '/Virtual3.png',
+    col1Image2: '/Virtual2.png',
+    col2Image: '/Virtual1.png',
+
+  }
 ];
 
 interface ProjectCardProps {
